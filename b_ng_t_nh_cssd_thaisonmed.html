@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Tính Công Suất CSSD - THAISONMED</title>
+    <style>
+        :root {
+            --primary-color: #0055a5; /* Thaisonmed Blue */
+            --primary-hover: #003d7a;
+            --success-color: #10b981;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 24px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 85, 165, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+            border-bottom: 3px solid #e0f2fe;
+            padding-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 6px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h3 {
+            color: var(--text-main);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            background: #f1f5f9;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .input-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        input[type="number"], select {
+            padding: 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.2s;
+            background-color: #ffffff;
+            color: var(--text-main);
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(0, 85, 165, 0.1);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            font-size: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+
+        .highlight-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid var(--success-color);
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 12px 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .highlight-text {
+            margin: 0;
+            font-weight: 600;
+            color: #14532d;
+            font-size: 16px;
+        }
+
+        .highlight-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--success-color);
+        }
+
+        .value-bold {
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        @media (max-width: 640px) {
+            .grid-inputs {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 16px;
+            }
+            .highlight-box {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h2>HỆ THỐNG TÍNH TOÁN CÔNG SUẤT CSSD - THAISONMED</h2>
+        <div class="subtitle">Giải Pháp Thiết Kế Tiệt Khuẩn Trung Tâm Chuyên Nghiệp</div>
+    </header>
+    
+    <h3>1. Quy mô công trình & Vận hành ca làm việc</h3>
+    <div class="grid-inputs">
+        <div class="input-box">
+            <label for="phongmo">Số phòng mổ:</label>
+            <input type="number" id="phongmo" value="10" min="0" oninput="tinhToanThaisonmed()">
+        </div>
+        <div class="input-box">
+            <label for="giuong">Số giường bệnh:</label>
+            <input type="number" id="giuong" value="230" min="0" oninput="tinhToanThaisonmed()">
+        </div>
+        <div class="input-box">
+            <label for="caLamViec">Ca làm việc tiêu chuẩn:</label>
+            <select id="caLamViec" onchange="tinhToanThaisonmed()">
+                <option value="8">Ca làm việc 8 giờ</option>
+                <option value="12">Ca làm việc 12 giờ</option>
+            </select>
+        </div>
+    </div>
+
+    <h3>2. Phân tích công suất & Đề xuất thiết bị công nghệ</h3>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Hạng mục thiết bị</th>
+                    <th>Tổng nhu cầu xử lý / ngày</th>
+                    <th>Tải thực tế / Mỗi mẻ chạy</th>
+                    <th>Cấu hình đề xuất (Hệ số an toàn 1.2)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Máy rửa khử khuẩn</strong></td>
+                    <td id="tong-din" class="value-bold">0.0 DIN</td>
+                    <td id="me-din">0.0 DIN / mẻ</td>
+                    <td id="may-rua" style="font-weight: bold; color: var(--primary-color);">0 máy (Dòng 10 DIN)</td>
+                </tr>
+                <tr>
+                    <td><strong>Máy hấp tiệt trùng nhiệt độ cao</strong></td>
+                    <td id="tong-stu" class="value-bold">0.0 STU</td>
+                    <td id="me-stu">0.0 STU / mẻ</td>
+                    <td id="may-hap" style="font-weight: bold; color: var(--primary-color);">0 máy (Dòng 8 STU)</td>
+                </tr>
+                <tr>
+                    <td><strong>Máy tiệt trùng nhiệt độ thấp (Plasma/EO)</strong></td>
+                    <td id="tong-plasma" class="value-bold">0.0 STU</td>
+                    <td id="me-plasma">0.0 STU / mẻ</td>
+                    <td id="may-plasma" style="font-weight: bold; color: var(--primary-color);">0 máy (Dòng 130 Lít)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p class="highlight-text">📐 Diện tích sàn CSSD khuyến nghị quy hoạch:</p>
+        <div class="highlight-value"><span id="dien-tich">0</span> m²</div>
+    </div>
+</div>
+
+<script>
+function tinhToanThaisonmed() {
+    let pm = parseFloat(document.getElementById('phongmo').value) || 0;
+    let giuong = parseFloat(document.getElementById('giuong').value) || 0;
+    
+    // Đọc giá trị ca làm việc và ánh xạ tần suất chạy máy tự động
+    let ca = document.getElementById('caLamViec').value;
+    let cycRua = 8;
+    let cycHap = 8;
+    let cycPlasma = 5;
+
+    if (ca === "12") {
+        cycRua = 12;
+        cycHap = 12;
+        cycPlasma = 8;
+    }
+
+    // --- 0. TÍNH SỐ CA MỔ ĐỒNG BỘ ---
+    // 20 phòng mổ -> 70 ca mổ/ngày (Tỷ lệ 3.5 ca mổ mỗi phòng/ngày)
+    let camo = pm * (70 / 20);
+
+    // --- 1. MÁY HẤP TIỆT TRÙNG (NHIỆT ĐỘ CAO) ---
+    // Mỗi ca mổ phát sinh 3.5 STU (2 STU dụng cụ + 1.5 STU đồ vải)
+    let tongSTU = camo * 3.5;
+    let stuTrenMe = tongSTU / cycHap;
+    let soMayHap = Math.ceil((stuTrenMe / 8) * 1.2); // Tính toán dựa trên dòng máy tiêu chuẩn 8 STU
+    if(pm == 0) { tongSTU = 0; stuTrenMe = 0; soMayHap = 0; }
+
+    // --- 2. MÁY RỬA KHỬ KHUẨN ---
+    // Mỗi ca mổ phát sinh 2 STU dụng cụ. Quy đổi: 1 STU = 2.2 DIN.
+    let tongDIN = (camo * 2) * 2.2;
+    let dinTrenMe = tongDIN / cycRua;
+    let soMayRua = Math.ceil((dinTrenMe / 10) * 1.2); // Tính toán dựa trên dòng máy tiêu chuẩn 10 DIN
+    if(pm == 0) { tongDIN = 0; dinTrenMe = 0; soMayRua = 0; }
+
+    // --- 3. MÁY TIỆT TRÙNG NHIỆT ĐỘ THẤP ---
+    // Chiếm 15% tổng lượng STU của máy nhiệt độ cao (240 * 0.15 = 36 STU)
+    // Để giữ nguyên tỷ lệ 36 STU khi có 70 ca mổ (245 STU nhiệt độ cao), ta lấy hệ số 0.147 (36 / 245)
+    let tongSTUThap = tongSTU * 0.147; 
+    let thapTrenMe = tongSTUThap / cycPlasma;
+    // Dòng máy 130 Lít xử lý được khoảng 3 STU
+    let soMayPlasma = Math.ceil((thapTrenMe / 3) * 1.2); 
+    if(pm == 0) { tongSTUThap = 0; thapTrenMe = 0; soMayPlasma = 0; }
+
+    // --- 4. DIỆN TÍCH SÀN CSSD (THEO DẢI GIẢM DẦN MỚI) ---
+    let heSo = 1.0;
+    if (giuong > 100) {
+        // Hệ số giảm dần tuyến tính từ 1.0 (ở 100 giường) về 0.5 (ở 2000 giường)
+        heSo = 1.0 - (((giuong - 100) / (2000 - 100)) * 0.5);
+        if (heSo < 0.5) heSo = 0.5;
+    }
+    let dienTich = giuong * heSo;
+    if (giuong == 0) dienTich = 0;
+
+    // CẬP NHẬT KẾT QUẢ ĐỒNG BỘ
+    document.getElementById('tong-din').innerHTML = tongDIN.toFixed(1) + " DIN";
+    document.getElementById('me-din').innerHTML = dinTrenMe.toFixed(1) + " DIN / mẻ";
+    document.getElementById('may-rua').innerText = soMayRua + " máy (Dòng 10 DIN)";
+
+    document.getElementById('tong-stu').innerHTML = tongSTU.toFixed(1) + " STU";
+    document.getElementById('me-stu').innerHTML = stuTrenMe.toFixed(1) + " STU / mẻ";
+    document.getElementById('may-hap').innerText = Math.round(soMayHap) + " máy (Dòng 8 STU)";
+
+    document.getElementById('tong-plasma').innerHTML = tongSTUThap.toFixed(1) + " STU";
+    document.getElementById('me-plasma').innerHTML = thapTrenMe.toFixed(1) + " STU / mẻ";
+    document.getElementById('may-plasma').innerText = soMayPlasma + " máy (Dòng 130 Lít)";
+
+    document.getElementById('dien-tich').innerText = Math.round(dienTich);
+}
+
+// Khởi chạy tính toán ngay khi tải trang
+tinhToanThaisonmed();
+</script>
+
+</body>
+</html>
